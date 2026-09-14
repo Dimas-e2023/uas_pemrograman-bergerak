@@ -254,6 +254,7 @@ document.querySelectorAll('.finding-row').forEach((row, i) => {
                 btn.classList.remove('bg-white', 'text-slate-700', 'border-slate-300');
             }
             syncHidden();
+            btn.blur();
         });
     });
 
