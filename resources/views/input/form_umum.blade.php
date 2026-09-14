@@ -258,6 +258,9 @@ document.querySelectorAll('.finding-row').forEach((row, i) => {
         });
     }
 
+    const whoOptionsWrap = row.querySelector('.who-options');
+    const addManualBtn = row.querySelector('.add-manual-who');
+
     row.querySelectorAll('.who-tag').forEach(btn => {
         btn.addEventListener('click', () => {
             const v = btn.dataset.value;
@@ -275,11 +278,36 @@ document.querySelectorAll('.finding-row').forEach((row, i) => {
         });
     });
 
-    row.querySelector('.add-manual-who').addEventListener('click', () => {
-        const v = prompt('Masukkan penanggung jawab lain:');
-        if (v && v.trim()) {
-            selected.add(v.trim());
-            syncHidden();
+    addManualBtn.addEventListener('click', () => {
+        const val = prompt('Masukkan penanggung jawab lain:');
+        if (val && val.trim()) {
+            const v = val.trim();
+            if (!selected.has(v)) {
+                selected.add(v);
+                
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.dataset.value = v;
+                btn.className = 'who-tag px-3 py-1.5 rounded-full border border-blue-600 bg-blue-600 text-white text-xs font-medium focus:outline-none active:bg-blue-600 active:text-white shadow-xs cursor-pointer';
+                btn.textContent = v;
+                
+                btn.addEventListener('click', () => {
+                    if (selected.has(v)) {
+                        selected.delete(v);
+                        btn.classList.remove('bg-blue-600', 'text-white', 'border-blue-600');
+                        btn.classList.add('bg-white', 'text-slate-700', 'border-slate-300');
+                    } else {
+                        selected.add(v);
+                        btn.classList.add('bg-blue-600', 'text-white', 'border-blue-600');
+                        btn.classList.remove('bg-white', 'text-slate-700', 'border-slate-300');
+                    }
+                    syncHidden();
+                    btn.blur();
+                });
+
+                whoOptionsWrap.insertBefore(btn, addManualBtn);
+                syncHidden();
+            }
         }
     });
 });
