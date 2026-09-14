@@ -140,7 +140,7 @@
         </div>
 
         <div id="manualPad">
-            <canvas id="signaturePad" class="border rounded-lg w-full" height="150"></canvas>
+            <canvas id="signaturePad" class="border rounded-lg w-full h-56 bg-white" height="220"></canvas>
             <button type="button" id="clearPad" class="text-xs text-blue-600 mt-1">Hapus &amp; ulangi</button>
             <input type="hidden" name="ttd_data" id="ttd_data">
         </div>
