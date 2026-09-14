@@ -8,15 +8,26 @@
 </head>
 <body class="bg-slate-100 min-h-screen font-sans">
     <div class="min-h-screen flex flex-col md:flex-row">
-        <!-- Sidebar Kiri -->
-        <aside class="w-full md:w-64 bg-blue-900 text-white flex flex-col justify-between shadow-xl">
+        <!-- Backdrop Mobile -->
+        <div id="sidebarBackdrop" onclick="toggleSidebar()" class="fixed inset-0 bg-slate-900/60 z-40 hidden md:hidden backdrop-blur-sm transition-opacity"></div>
+
+        <!-- Sidebar Kiri (Responsive Drawer untuk Mobile) -->
+        <aside id="adminSidebar" class="fixed inset-y-0 left-0 z-50 w-72 md:w-64 bg-blue-900 text-white flex flex-col justify-between shadow-2xl md:shadow-xl transform -translate-x-full md:translate-x-0 transition-transform duration-300 ease-in-out">
             <div>
-                <div class="p-4 bg-blue-950/60 flex items-center gap-3 border-b border-blue-800/60">
-                    @include('partials.logo')
-                    <div>
-                        <div class="font-bold text-sm leading-tight">Inspeksi Manajemen</div>
-                        <div class="text-[11px] text-blue-200">Panel Admin</div>
+                <div class="p-4 bg-blue-950/80 flex items-center justify-between border-b border-blue-800/60">
+                    <div class="flex items-center gap-3">
+                        @include('partials.logo')
+                        <div>
+                            <div class="font-bold text-sm leading-tight">Inspeksi Manajemen</div>
+                            <div class="text-[11px] text-blue-200">Panel Admin</div>
+                        </div>
                     </div>
+                    <!-- Tombol Tutup Sidebar di Mobile -->
+                    <button onclick="toggleSidebar()" class="md:hidden text-blue-300 hover:text-white p-1 rounded-lg hover:bg-blue-800/55">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
                 </div>
 
                 <nav class="p-3 space-y-1">
@@ -85,14 +96,19 @@
 
         <!-- Konten Utama -->
         <div class="flex-1 flex flex-col min-w-0">
-            <header class="bg-white border-b p-3 md:hidden flex justify-between items-center shadow-sm">
-                <div class="flex items-center gap-2">
+            <header class="bg-white border-b p-3 md:hidden flex justify-between items-center shadow-sm sticky top-0 z-30">
+                <div class="flex items-center gap-2.5">
+                    <button onclick="toggleSidebar()" class="p-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 focus:outline-none">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
                     @include('partials.logo')
-                    <span class="font-bold text-xs text-blue-900">Admin K3</span>
+                    <span class="font-bold text-xs text-blue-900 leading-tight">Panel Admin</span>
                 </div>
                 <form action="{{ route('admin.logout') }}" method="POST">
                     @csrf
-                    <button class="text-xs text-rose-600 font-semibold underline">Keluar</button>
+                    <button class="text-xs text-rose-600 font-semibold px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100">Keluar</button>
                 </form>
             </header>
 
@@ -123,5 +139,14 @@
             </main>
         </div>
     </div>
+
+    <script>
+        function toggleSidebar() {
+            const sidebar = document.getElementById('adminSidebar');
+            const backdrop = document.getElementById('sidebarBackdrop');
+            sidebar.classList.toggle('-translate-x-full');
+            backdrop.classList.toggle('hidden');
+        }
+    </script>
 </body>
 </html>
