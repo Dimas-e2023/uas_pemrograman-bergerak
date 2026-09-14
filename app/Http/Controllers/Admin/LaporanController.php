@@ -21,6 +21,10 @@ class LaporanController extends Controller
         if ($request->filled('tanggal')) {
             $query->whereDate('tanggal_inspeksi', $request->tanggal);
         }
+        if ($request->filled('bulan')) {
+            $query->whereYear('tanggal_inspeksi', '=', substr($request->bulan, 0, 4))
+                  ->whereMonth('tanggal_inspeksi', '=', substr($request->bulan, 5, 2));
+        }
 
         $laporan = $query->orderBy('id', 'desc')->paginate(15)->withQueryString();
         $gis = Gi::getSorted();
@@ -39,8 +43,18 @@ class LaporanController extends Controller
         if ($request->filled('tanggal')) {
             $query->whereDate('tanggal_inspeksi', $request->tanggal);
         }
+        if ($request->filled('bulan')) {
+            $query->whereYear('tanggal_inspeksi', '=', substr($request->bulan, 0, 4))
+                  ->whereMonth('tanggal_inspeksi', '=', substr($request->bulan, 5, 2));
+        }
 
         $laporan = $query->orderBy('id', 'desc')->get();
+
+        \App\Models\ActivityLog::create([
+            'admin_name' => auth('admin')->user()->username ?? 'Admin',
+            'action' => 'Ekspor Laporan CSV',
+            'description' => 'Mengunduh rekap data laporan bulanan/filter (Bulan: ' . ($request->bulan ?? 'Semua') . ')'
+        ]);
 
         $filename = 'Rekap-Inspeksi-K3-' . date('Y-m-d') . '.csv';
 

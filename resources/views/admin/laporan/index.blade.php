@@ -18,7 +18,7 @@
     @endif
 @endif
 
-<form method="GET" class="bg-white p-4 rounded-xl shadow-sm mb-4 grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
+<form method="GET" class="bg-white p-4 rounded-xl shadow-sm mb-4 grid grid-cols-1 sm:grid-cols-4 gap-3 text-sm">
     <div>
         <label class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1">Pilih Lokasi GI</label>
         <select name="gi_id" class="w-full border-2 border-slate-200 focus:border-blue-500 rounded-lg p-2 bg-white outline-none cursor-pointer">
@@ -29,16 +29,21 @@
         </select>
     </div>
     <div>
-        <label class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1">Tanggal Inspeksi</label>
+        <label class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1">Tanggal Spesifik</label>
         <input type="date" name="tanggal" value="{{ request('tanggal') }}" 
+               class="w-full border-2 border-slate-200 focus:border-blue-500 rounded-lg p-2 bg-white outline-none">
+    </div>
+    <div>
+        <label class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1">Data Bulanan (Bulan)</label>
+        <input type="month" name="bulan" value="{{ request('bulan') }}" 
                class="w-full border-2 border-slate-200 focus:border-blue-500 rounded-lg p-2 bg-white outline-none">
     </div>
     <div class="flex items-end gap-2">
         <button class="flex-1 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-bold rounded-lg p-2.5 transition cursor-pointer">
-            Filter Laporan
+            Filter
         </button>
         <a href="{{ route('admin.laporan.export', request()->all()) }}" class="bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white font-bold rounded-lg p-2.5 transition text-center flex items-center justify-center cursor-pointer" title="Ekspor ke CSV/Excel">
-            📥 Ekspor CSV
+            📥 Ekspor
         </a>
     </div>
 </form>
