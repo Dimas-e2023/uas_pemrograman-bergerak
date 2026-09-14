@@ -81,7 +81,7 @@
                     <div class="who-options flex flex-wrap gap-2 mt-1">
                         @foreach($whoOptions as $opt)
                             <button type="button" data-value="{{ $opt }}"
-                                class="who-tag px-3 py-1.5 rounded-full border border-slate-300 bg-white text-slate-700 text-xs font-medium hover:border-blue-400 hover:bg-blue-50 focus:outline-none active:bg-blue-600 active:text-white shadow-xs cursor-pointer">{{ $opt }}</button>
+                                class="who-tag px-3 py-1.5 rounded-full border border-slate-300 bg-white text-slate-700 text-xs font-medium focus:outline-none shadow-xs cursor-pointer">{{ $opt }}</button>
                         @endforeach
                         <button type="button" class="add-manual-who px-3 py-1.5 rounded-full border-2 border-dashed border-slate-300 text-slate-600 text-xs font-semibold hover:border-blue-500 hover:text-blue-600 transition bg-white/70 cursor-pointer">+ Manual</button>
                     </div>
