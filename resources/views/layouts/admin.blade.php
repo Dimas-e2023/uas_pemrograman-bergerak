@@ -6,13 +6,13 @@
     <title>@yield('title', 'Admin - Inspeksi K3 PLN')</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-slate-100 min-h-screen font-sans">
-    <div class="min-h-screen flex flex-col md:flex-row">
+<body class="bg-slate-100 h-screen overflow-hidden font-sans">
+    <div class="h-screen overflow-hidden flex flex-col md:flex-row">
         <!-- Backdrop Mobile -->
         <div id="sidebarBackdrop" onclick="toggleSidebar()" class="fixed inset-0 bg-slate-900/60 z-40 hidden md:hidden backdrop-blur-sm transition-opacity"></div>
 
-        <!-- Sidebar Kiri (Responsive Drawer untuk Mobile, Static Flex untuk Desktop) -->
-        <aside id="adminSidebar" class="fixed inset-y-0 left-0 z-50 w-72 md:w-64 md:static md:translate-x-0 bg-blue-900 text-white flex flex-col justify-between shadow-2xl md:shadow-none transform -translate-x-full transition-transform duration-300 ease-in-out">
+        <!-- Sidebar Kiri (Sticky di Desktop, Drawer di Mobile) -->
+        <aside id="adminSidebar" class="fixed inset-y-0 left-0 z-50 w-72 md:w-64 md:static md:h-screen md:sticky md:top-0 bg-blue-900 text-white flex flex-col justify-between shadow-2xl md:shadow-none transform -translate-x-full transition-transform duration-300 ease-in-out shrink-0">
             <div>
                 <div class="p-4 bg-blue-950/80 flex items-center justify-between border-b border-blue-800/60">
                     <div class="flex items-center gap-3">
@@ -95,7 +95,7 @@
         </aside>
 
         <!-- Konten Utama -->
-        <div class="flex-1 flex flex-col min-w-0">
+        <div class="flex-1 flex flex-col min-w-0 h-screen overflow-y-auto">
             <header class="bg-white border-b p-3 md:hidden flex justify-between items-center shadow-sm sticky top-0 z-30">
                 <div class="flex items-center gap-2.5">
                     <button onclick="toggleSidebar()" class="p-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 focus:outline-none">
