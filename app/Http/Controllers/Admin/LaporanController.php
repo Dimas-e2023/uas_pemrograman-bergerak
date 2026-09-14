@@ -111,6 +111,12 @@ class LaporanController extends Controller
         // Hapus laporan
         $laporan->delete();
 
+        \App\Models\ActivityLog::create([
+            'admin_name' => auth('admin')->user()->username ?? 'Admin',
+            'action' => 'Hapus Laporan',
+            'description' => 'Menghapus laporan inspeksi ID #' . $laporan->id . ' (GI: ' . optional($laporan->gi)->nama . ')'
+        ]);
+
         return redirect()->route('admin.laporan.index', ['deleted' => 1]);
     }
 }

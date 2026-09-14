@@ -26,6 +26,8 @@ class DashboardController extends Controller
             ->take(10)
             ->get();
 
-        return view('admin.dashboard', compact('totalLaporan', 'totalDraft', 'totalGi', 'perGi', 'terbaru'));
+        $activityLogs = \App\Models\ActivityLog::orderBy('id', 'desc')->take(5)->get();
+
+        return view('admin.dashboard', compact('totalLaporan', 'totalDraft', 'totalGi', 'perGi', 'terbaru', 'activityLogs'));
     }
 }
