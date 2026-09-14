@@ -12,7 +12,7 @@
         <div id="sidebarBackdrop" onclick="toggleSidebar()" class="fixed inset-0 bg-slate-900/60 z-40 hidden md:hidden backdrop-blur-sm transition-opacity"></div>
 
         <!-- Sidebar Kiri (Sticky di Desktop, Drawer di Mobile) -->
-        <aside id="adminSidebar" class="fixed inset-y-0 left-0 z-50 w-72 md:w-64 md:static md:h-screen md:sticky md:top-0 bg-blue-900 text-white flex flex-col justify-between shadow-2xl md:shadow-none transform -translate-x-full transition-transform duration-300 ease-in-out shrink-0">
+        <aside id="adminSidebar" class="fixed inset-y-0 left-0 z-50 w-72 md:w-64 md:static md:h-screen md:sticky md:top-0 md:translate-x-0 bg-blue-900 text-white flex flex-col justify-between shadow-2xl md:shadow-none transform -translate-x-full transition-transform duration-300 ease-in-out shrink-0">
             <div>
                 <div class="p-4 bg-blue-950/80 flex items-center justify-between border-b border-blue-800/60">
                     <div class="flex items-center gap-3">
