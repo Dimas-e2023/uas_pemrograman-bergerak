@@ -77,13 +77,14 @@
                 <div>
                     <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
                         WHO <span class="text-[11px] font-normal text-slate-500 normal-case">(Penanggung Jawab — bisa pilih lebih dari 1)</span>
+                        <span class="who-counter text-[11px] font-bold text-blue-600 ml-1.5"></span>
                     </label>
                     <div class="who-options flex flex-wrap gap-2 mt-1">
                         @foreach($whoOptions as $opt)
                             <button type="button" data-value="{{ $opt }}"
-                                class="who-tag px-3 py-1.5 rounded-full border border-slate-300 bg-white text-slate-700 text-xs font-medium focus:outline-none shadow-xs cursor-pointer">{{ $opt }}</button>
+                                class="who-tag px-3.5 py-1.5 rounded-full border border-slate-300 bg-white text-slate-700 text-xs font-medium focus:outline-none shadow-xs cursor-pointer">{{ $opt }}</button>
                         @endforeach
-                        <button type="button" class="add-manual-who px-3 py-1.5 rounded-full border-2 border-dashed border-slate-300 text-slate-600 text-xs font-semibold hover:border-blue-500 hover:text-blue-600 transition bg-white/70 cursor-pointer">+ Manual</button>
+                        <button type="button" class="add-manual-who px-3 py-1.5 rounded-full border border-dashed border-slate-400 text-slate-600 text-xs font-semibold bg-slate-50 hover:bg-blue-50 hover:border-blue-500 hover:text-blue-600 cursor-pointer">+ Tambah Manual</button>
                     </div>
                     <div class="who-hidden-inputs"></div>
                     <p class="text-[11px] text-slate-400 mt-1.5 italic">Pilih minimal 1 penanggung jawab</p>
@@ -228,6 +229,9 @@ for (let i = 0; i < 5; i++) {
 // --- toggle pilihan WHO (multi select tag) per baris temuan ---
 document.querySelectorAll('.finding-row').forEach((row, i) => {
     const hiddenWrap = row.querySelector('.who-hidden-inputs');
+    const counterEl = row.querySelector('.who-counter');
+    const whoOptionsWrap = row.querySelector('.who-options');
+    const addManualBtn = row.querySelector('.add-manual-who');
     const selected = new Set();
 
     function syncHidden() {
@@ -239,26 +243,31 @@ document.querySelectorAll('.finding-row').forEach((row, i) => {
             inp.value = v;
             hiddenWrap.appendChild(inp);
         });
+        if (selected.size > 0) {
+            counterEl.textContent = `(${selected.size} dipilih)`;
+        } else {
+            counterEl.textContent = '';
+        }
     }
 
-    const whoOptionsWrap = row.querySelector('.who-options');
-    const addManualBtn = row.querySelector('.add-manual-who');
-
-    row.querySelectorAll('.who-tag').forEach(btn => {
+    function setupTagButton(btn, v) {
         btn.addEventListener('click', () => {
-            const v = btn.dataset.value;
             if (selected.has(v)) {
                 selected.delete(v);
-                btn.classList.remove('bg-blue-600', 'text-white', 'border-blue-600');
-                btn.classList.add('bg-white', 'text-slate-700', 'border-slate-300');
+                btn.className = 'who-tag px-3.5 py-1.5 rounded-full border border-slate-300 bg-white text-slate-700 text-xs font-medium focus:outline-none shadow-xs cursor-pointer';
+                btn.textContent = v;
             } else {
                 selected.add(v);
-                btn.classList.add('bg-blue-600', 'text-white', 'border-blue-600');
-                btn.classList.remove('bg-white', 'text-slate-700', 'border-slate-300');
+                btn.className = 'who-tag px-3.5 py-1.5 rounded-full border border-blue-600 bg-blue-600 text-white text-xs font-semibold focus:outline-none shadow-sm cursor-pointer inline-flex items-center gap-1';
+                btn.innerHTML = `${v} <span class="text-[10px] font-bold">✓</span>`;
             }
             syncHidden();
             btn.blur();
         });
+    }
+
+    row.querySelectorAll('.who-tag').forEach(btn => {
+        setupTagButton(btn, btn.dataset.value);
     });
 
     addManualBtn.addEventListener('click', () => {
@@ -271,22 +280,10 @@ document.querySelectorAll('.finding-row').forEach((row, i) => {
                 const btn = document.createElement('button');
                 btn.type = 'button';
                 btn.dataset.value = v;
-                btn.className = 'who-tag px-3 py-1.5 rounded-full border border-blue-600 bg-blue-600 text-white text-xs font-medium focus:outline-none active:bg-blue-600 active:text-white shadow-xs cursor-pointer';
-                btn.textContent = v;
+                btn.className = 'who-tag px-3.5 py-1.5 rounded-full border border-blue-600 bg-blue-600 text-white text-xs font-semibold focus:outline-none shadow-sm cursor-pointer inline-flex items-center gap-1';
+                btn.innerHTML = `${v} <span class="text-[10px] font-bold">✓</span>`;
                 
-                btn.addEventListener('click', () => {
-                    if (selected.has(v)) {
-                        selected.delete(v);
-                        btn.classList.remove('bg-blue-600', 'text-white', 'border-blue-600');
-                        btn.classList.add('bg-white', 'text-slate-700', 'border-slate-300');
-                    } else {
-                        selected.add(v);
-                        btn.classList.add('bg-blue-600', 'text-white', 'border-blue-600');
-                        btn.classList.remove('bg-white', 'text-slate-700', 'border-slate-300');
-                    }
-                    syncHidden();
-                    btn.blur();
-                });
+                setupTagButton(btn, v);
 
                 whoOptionsWrap.insertBefore(btn, addManualBtn);
                 syncHidden();
