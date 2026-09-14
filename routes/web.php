@@ -40,6 +40,7 @@ Route::middleware('auth:admin')->prefix('admin')->name('admin.')->group(function
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
 
     Route::get('/laporan', [LaporanController::class, 'index'])->name('laporan.index');
+    Route::get('/laporan-export-csv', [LaporanController::class, 'exportCsv'])->name('laporan.export');
     Route::get('/laporan/{laporan}', [LaporanController::class, 'show'])->name('laporan.show');
     Route::get('/laporan/{laporan}/pdf', [LaporanController::class, 'downloadPdf'])->name('laporan.pdf');
     Route::delete('/laporan/{laporan}', [LaporanController::class, 'destroy'])->name('laporan.destroy');

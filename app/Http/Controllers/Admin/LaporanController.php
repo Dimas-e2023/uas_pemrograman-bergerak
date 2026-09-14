@@ -28,6 +28,56 @@ class LaporanController extends Controller
         return view('admin.laporan.index', compact('laporan', 'gis'));
     }
 
+    public function exportCsv(Request $request)
+    {
+        $query = Inspection::with(['gi', 'petugas', 'findings'])
+            ->where('status', 'terkirim');
+
+        if ($request->filled('gi_id')) {
+            $query->where('gi_id', $request->gi_id);
+        }
+        if ($request->filled('tanggal')) {
+            $query->whereDate('tanggal_inspeksi', $request->tanggal);
+        }
+
+        $laporan = $query->orderBy('id', 'desc')->get();
+
+        $filename = 'Rekap-Inspeksi-K3-' . date('Y-m-d') . '.csv';
+
+        $headers = [
+            "Content-type"        => "text/csv",
+            "Content-Disposition" => "attachment; filename=$filename",
+            "Pragma"              => "no-cache",
+            "Cache-Control"       => "must-revalidate, post-check=0, pre-check=0",
+            "Expires"             => "0"
+        ];
+
+        $callback = function() use ($laporan) {
+            $file = fopen('php://output', 'w');
+            // Add UTF-8 BOM for Excel compatibility
+            fprintf($file, chr(0xEF).chr(0xBB).chr(0xBF));
+            
+            // Header row
+            fputcsv($file, ['ID', 'Gardu Induk', 'UPT', 'Tanggal Inspeksi', 'Nama Pengisi', 'Jabatan Pengisi', 'Jumlah Temuan']);
+
+            foreach ($laporan as $l) {
+                fputcsv($file, [
+                    $l->id,
+                    optional($l->gi)->nama,
+                    optional($l->gi)->upt,
+                    $l->tanggal_inspeksi,
+                    $l->nama_pengisi ?? optional($l->petugas)->nama,
+                    $l->jabatan_pengisi ?? optional($l->petugas)->jabatan,
+                    $l->findings->count()
+                ]);
+            }
+
+            fclose($file);
+        };
+
+        return response()->stream($callback, 200, $headers);
+    }
+
     public function show(Inspection $laporan)
     {
         $laporan->load(['gi', 'petugas', 'findings']);

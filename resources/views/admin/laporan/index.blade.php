@@ -33,10 +33,13 @@
         <input type="date" name="tanggal" value="{{ request('tanggal') }}" 
                class="w-full border-2 border-slate-200 focus:border-blue-500 rounded-lg p-2 bg-white outline-none">
     </div>
-    <div class="flex items-end">
-        <button class="w-full bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-bold rounded-lg p-2.5 transition cursor-pointer">
+    <div class="flex items-end gap-2">
+        <button class="flex-1 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-bold rounded-lg p-2.5 transition cursor-pointer">
             Filter Laporan
         </button>
+        <a href="{{ route('admin.laporan.export', request()->all()) }}" class="bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white font-bold rounded-lg p-2.5 transition text-center flex items-center justify-center cursor-pointer" title="Ekspor ke CSV/Excel">
+            📥 Ekspor CSV
+        </a>
     </div>
 </form>
 
