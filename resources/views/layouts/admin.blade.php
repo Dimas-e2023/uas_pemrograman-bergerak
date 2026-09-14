@@ -11,8 +11,8 @@
         <!-- Backdrop Mobile -->
         <div id="sidebarBackdrop" onclick="toggleSidebar()" class="fixed inset-0 bg-slate-900/60 z-40 hidden md:hidden backdrop-blur-sm transition-opacity"></div>
 
-        <!-- Sidebar Kiri (Responsive Drawer untuk Mobile) -->
-        <aside id="adminSidebar" class="fixed inset-y-0 left-0 z-50 w-72 md:w-64 bg-blue-900 text-white flex flex-col justify-between shadow-2xl md:shadow-xl transform -translate-x-full md:translate-x-0 transition-transform duration-300 ease-in-out">
+        <!-- Sidebar Kiri (Responsive Drawer untuk Mobile, Static Flex untuk Desktop) -->
+        <aside id="adminSidebar" class="fixed inset-y-0 left-0 z-50 w-72 md:w-64 md:static md:translate-x-0 bg-blue-900 text-white flex flex-col justify-between shadow-2xl md:shadow-none transform -translate-x-full transition-transform duration-300 ease-in-out">
             <div>
                 <div class="p-4 bg-blue-950/80 flex items-center justify-between border-b border-blue-800/60">
                     <div class="flex items-center gap-3">
