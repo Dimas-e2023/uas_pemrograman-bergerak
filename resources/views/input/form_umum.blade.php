@@ -141,7 +141,7 @@
         </div>
 
         <div id="manualPad">
-            <canvas id="signaturePad" class="border rounded-lg w-full h-56 bg-white" height="220"></canvas>
+            <canvas id="signaturePad" class="border rounded-lg w-full h-40 bg-white" height="160"></canvas>
             <button type="button" id="clearPad" class="text-xs text-blue-600 mt-1">Hapus &amp; ulangi</button>
             <input type="hidden" name="ttd_data" id="ttd_data">
         </div>
@@ -217,7 +217,6 @@
                             </div>
                             <div class="border-t border-black w-32 mx-auto pt-1">
                                 <div class="font-bold text-xs" id="prevPenandatangan">-</div>
-                                <div class="text-[9px] text-slate-600" id="prevJabatan">-</div>
                             </div>
                         </td>
                     </tr>
@@ -418,11 +417,6 @@ function openPreview() {
 
     const penandatangan = document.querySelector('input[name="nama_penandatangan"]').value.trim() || '-';
     document.getElementById('prevPenandatangan').textContent = penandatangan;
-
-    const jabatanInp = document.querySelector('input[name="jabatan_pengisi"]');
-    if (jabatanInp && document.getElementById('prevJabatan')) {
-        document.getElementById('prevJabatan').textContent = jabatanInp.value.trim() || '-';
-    }
 
     const ttdBox = document.getElementById('prevTtdBox');
     ttdBox.innerHTML = '';

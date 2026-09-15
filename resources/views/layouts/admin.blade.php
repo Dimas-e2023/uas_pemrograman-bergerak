@@ -130,7 +130,7 @@
                 </form>
             </header>
 
-            <main class="flex-1 max-w-4xl w-full mx-auto p-4 md:p-8">
+            <main class="flex-1 max-w-4xl w-full mx-auto p-4 md:p-8 pb-24">
                 @if(!request()->routeIs('admin.dashboard') && !request()->routeIs('admin.laporan.index') && !request()->routeIs('admin.profil.index'))
                     <div class="mb-3">
                         @php
