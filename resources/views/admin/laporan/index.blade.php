@@ -18,6 +18,14 @@
     @endif
 @endif
 
+@if(request('gi_id'))
+    @php $selectedGiName = $gis->firstWhere('id', request('gi_id'))->nama ?? 'GI Terpilih'; @endphp
+    <div class="mb-4 p-3 bg-blue-50 text-blue-800 rounded-xl text-sm font-medium flex justify-between items-center shadow-sm">
+        <span>📍 Menampilkan laporan untuk: <strong class="font-bold">{{ $selectedGiName }}</strong> ({{ $laporan->total() }} laporan)</span>
+        <a href="{{ route('admin.laporan.index') }}" class="text-xs bg-blue-600 text-white px-3 py-1.5 rounded-lg font-bold hover:bg-blue-700 transition cursor-pointer">Semua Laporan</a>
+    </div>
+@endif
+
 <form method="GET" class="bg-white p-4 rounded-xl shadow-sm mb-4 grid grid-cols-1 sm:grid-cols-4 gap-3 text-sm">
     <div>
         <label class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1">Pilih Lokasi GI</label>
