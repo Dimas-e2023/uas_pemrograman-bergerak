@@ -18,13 +18,13 @@
 
 <div class="space-y-6">
     <div>
-        <h2 class="font-bold text-slate-800 text-sm mb-3">Laporan per GI</h2>
+        <h2 class="font-bold text-slate-800 text-sm mb-3">Laporan per GI (Klik untuk lihat daftar)</h2>
         <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 divide-y divide-slate-100 overflow-hidden">
             @forelse($perGi as $row)
-                <div class="p-4 flex justify-between items-center text-sm hover:bg-slate-50/75 transition">
-                    <span class="font-medium text-slate-700">{{ $row->gi->nama ?? '-' }}</span>
-                    <span class="bg-blue-50 text-blue-700 font-bold text-xs px-2.5 py-1 rounded-full">{{ $row->total }} laporan</span>
-                </div>
+                <a href="{{ route('admin.laporan.index', ['gi_id' => $row->gi_id]) }}" class="p-4 flex justify-between items-center text-sm hover:bg-slate-50/75 transition block group cursor-pointer">
+                    <span class="font-medium text-slate-700 group-hover:text-blue-600 transition">{{ $row->gi->nama ?? '-' }}</span>
+                    <span class="bg-blue-50 text-blue-700 font-bold text-xs px-2.5 py-1 rounded-full group-hover:bg-blue-600 group-hover:text-white transition">{{ $row->total }} laporan</span>
+                </a>
             @empty
                 <div class="p-4 text-sm text-slate-400 italic">Belum ada data.</div>
             @endforelse
