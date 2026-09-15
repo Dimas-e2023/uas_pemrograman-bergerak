@@ -157,28 +157,55 @@
         </div>
         <div class="p-4 overflow-y-auto bg-slate-100 flex-1">
             <div class="bg-white border border-slate-400 p-5 shadow max-w-2xl mx-auto text-black font-sans text-xs space-y-3">
-                <table class="w-full border-collapse border border-black text-center text-[10px]">
+                <table class="w-full border-collapse border border-black text-[10px]">
                     <tr>
-                        <td class="border border-black p-1.5 w-12 font-extrabold text-red-600 text-sm">PLN</td>
-                        <td class="border border-black p-1.5 font-bold text-xs uppercase">
-                            PT PLN (PERSERO) UNIT INDUK PEMBANGUNAN / TRANSMISI<br>
-                            <span id="prevPreviewGiTitle" class="font-normal text-[11px]">UNIT PELAKSANA TRANSMISI</span>
+                        <td class="border border-black p-1 text-center w-12 align-middle">
+                            <img src="{{ asset('images/logo_pln.png') }}" class="w-8 h-8 mx-auto object-contain">
                         </td>
-                        <td class="border border-black p-1.5 w-20 text-[9px] font-semibold">FORMULIR INSPEKSI K3</td>
+                        <td class="border border-black p-1.5 align-middle">
+                            <div class="font-bold text-[10px]">PT PLN (PERSERO)</div>
+                            <div class="text-[8px]">UNIT INDUK TRANSMISI JAWA BAGIAN TIMUR DAN BALI</div>
+                        </td>
+                        <td class="border border-black p-1 text-center w-24 align-middle">
+                            <div class="flex justify-center gap-1">
+                                <img src="{{ asset('images/logo_smk3.png') }}" class="h-6 object-contain">
+                                <img src="{{ asset('images/logo_iso.png') }}" class="h-6 object-contain">
+                            </div>
+                        </td>
                     </tr>
                 </table>
-                <div class="border border-black border-t-0 text-center font-bold text-sm py-1 bg-slate-50 uppercase">INSPEKSI MANAJEMEN UNIT PELAKSANA</div>
-                <div class="space-y-1 text-xs">
+                <table class="w-full border-collapse border border-black border-t-0 text-[9px]">
+                    <tr>
+                        <td class="border border-black p-2 text-center font-bold text-xs uppercase w-3/5">
+                            FORMULIR INSPEKSI MANAJEMEN
+                        </td>
+                        <td class="p-0 w-2/5">
+                            <table class="w-full border-collapse text-[7.5px]">
+                                <tr><td class="border border-black p-1 font-semibold">No. Dokumen</td><td class="border border-black p-1">FK3.TJBTB.22.00.02</td></tr>
+                                <tr><td class="border border-black p-1 font-semibold">Edisi / Revisi</td><td class="border border-black p-1">00/00</td></tr>
+                                <tr><td class="border border-black p-1 font-semibold">Berlaku Efektif</td><td class="border border-black p-1">01 MEI 2019</td></tr>
+                                <tr><td class="border border-black p-1 font-semibold">Halaman</td><td class="border border-black p-1">1 dari 1</td></tr>
+                            </table>
+                        </td>
+                    </tr>
+                </table>
+                <div class="border border-black border-t-0 text-center font-bold text-[11px] py-1 bg-slate-50 uppercase">MANAJEMEN UNIT PELAKSANA</div>
+                <div class="space-y-1 text-xs border border-black border-t-0 p-2">
                     <div><b>1. Hari / Tanggal :</b> <span id="prevTanggal">-</span></div>
-                    <div><b>2. Lokasi Inspeksi :</b> <span id="prevGi">-</span></div>
+                    <div><b>2. Lokasi Inspeksi K3 :</b> <span id="prevGi">-</span></div>
                 </div>
                 <table class="w-full border-collapse border border-black text-[10px] mt-2">
                     <thead>
                         <tr class="bg-slate-200 text-center font-bold">
-                            <th class="border border-black p-1 w-8">NO</th>
-                            <th class="border border-black p-1">WHAT (Temuan)</th>
-                            <th class="border border-black p-1 w-28">WHO (PJ)</th>
-                            <th class="border border-black p-1 w-24">WHEN (Target)</th>
+                            <th class="border border-black p-1 w-8" rowspan="2">NO</th>
+                            <th class="border border-black p-1">WHAT</th>
+                            <th class="border border-black p-1 w-28">WHO</th>
+                            <th class="border border-black p-1 w-24">WHEN</th>
+                        </tr>
+                        <tr class="bg-slate-200 text-center font-bold text-[8.5px]">
+                            <th class="border border-black p-1">(Temuan)</th>
+                            <th class="border border-black p-1">(Penanggung Jawab)</th>
+                            <th class="border border-black p-1">(Selesai Ditindaklanjuti)</th>
                         </tr>
                     </thead>
                     <tbody id="prevFindingsBody"></tbody>
@@ -189,8 +216,12 @@
                 </div>
                 <table class="w-full border-collapse mt-2">
                     <tr>
-                        <td class="align-top text-[8.5px] leading-tight w-1/2 pr-2 text-slate-600">
-                            <b>Keterangan:</b><br>1. What: Temuan inspeksi<br>2. Who: Penanggung jawab<br>3. When: Target selesai
+                        <td class="align-top text-[8px] leading-tight w-1/2 pr-2 text-slate-700">
+                            <b>Keterangan:</b><br>
+                            1. <b>Kolom "What" :</b> Temuan yang didapatkan oleh Manajer Unit Pelaksana<br>
+                            2. <b>Kolom "Who" :</b> Penanggung Jawab yang mendapatkan disposisi dari Manajer Unit Pelaksana<br>
+                            3. <b>Kolom "When" :</b> Tanggal temuan selesai ditindaklanjuti<br>
+                            4. <b>Catatan temuan :</b> Catatan Manajer Unit Pelaksana atas temuan saat melaksanakan Inspeksi
                         </td>
                         <td class="align-top text-center w-1/2 pl-2">
                             <div class="font-bold text-xs">MANAJEMEN</div>
@@ -357,25 +388,32 @@ function openPreview() {
     const giSelect = document.querySelector('select[name="gi_id"]');
     const giText = giSelect.selectedIndex > 0 ? giSelect.options[giSelect.selectedIndex].text : '-';
     document.getElementById('prevGi').textContent = giText;
-    document.getElementById('prevPreviewGiTitle').textContent = giText.toUpperCase();
+    const prevGiTitle = document.getElementById('prevPreviewGiTitle');
+    if (prevGiTitle) prevGiTitle.textContent = giText.toUpperCase();
 
     const tbody = document.getElementById('prevFindingsBody');
     tbody.innerHTML = '';
-    const rows = document.querySelectorAll('.finding-row');
-    rows.forEach((row, idx) => {
-        const what = row.querySelector('textarea[name*="[what]"]').value.trim();
-        const when = row.querySelector('input[name*="[when]"]').value.trim();
-        const who = row.dataset.selectedWho || '';
-
+    const rows = Array.from(document.querySelectorAll('.finding-row'));
+    for (let i = 0; i < 5; i++) {
+        const row = rows[i];
+        let what = '';
+        let when = '';
+        let who = '';
+        if (row) {
+            what = row.querySelector('textarea[name*="[what]"]')?.value.trim() || '';
+            when = row.querySelector('input[name*="[when]"]')?.value.trim() || '';
+            who = row.dataset.selectedWho || '';
+        }
         const tr = document.createElement('tr');
+        tr.className = 'min-h-[28px]';
         tr.innerHTML = `
-            <td class="border border-black p-1 text-center font-medium">${idx + 1}.</td>
-            <td class="border border-black p-1 whitespace-pre-line">${what || '-'}</td>
-            <td class="border border-black p-1 text-center">${who || '-'}</td>
-            <td class="border border-black p-1 text-center">${when ? formatDateID(when) : '-'}</td>
+            <td class="border border-black p-1 text-center font-medium">${i + 1}.</td>
+            <td class="border border-black p-1 whitespace-pre-line">${what}</td>
+            <td class="border border-black p-1 text-center">${who}</td>
+            <td class="border border-black p-1 text-center">${when ? formatDateID(when) : ''}</td>
         `;
         tbody.appendChild(tr);
-    });
+    }
 
     const catatan = document.querySelector('textarea[name="catatan_temuan"]').value.trim();
     const catatanDiv = document.getElementById('prevCatatan');

@@ -111,6 +111,18 @@ class LaporanController extends Controller
         return $pdf->download($namaFile);
     }
 
+    // Admin bisa melihat/pratinjau PDF laporan langsung di browser
+    public function streamPdf(Inspection $laporan)
+    {
+        $laporan->load(['gi', 'petugas', 'findings']);
+
+        $pdf = Pdf::loadView('pdf.laporan', ['inspection' => $laporan]);
+
+        $namaFile = 'Laporan-K3-' . str_replace(' ', '-', $laporan->gi->nama) . '-' . $laporan->tanggal_inspeksi . '.pdf';
+
+        return $pdf->stream($namaFile);
+    }
+
     // Admin bisa menghapus laporan beserta findings & tanda tangan yang tersimpan
     public function destroy(Inspection $laporan)
     {

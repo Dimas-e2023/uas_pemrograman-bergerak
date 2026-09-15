@@ -43,6 +43,7 @@ Route::middleware('auth:admin')->prefix('admin')->name('admin.')->group(function
     Route::get('/laporan-export-csv', [LaporanController::class, 'exportCsv'])->name('laporan.export');
     Route::get('/laporan/{laporan}', [LaporanController::class, 'show'])->name('laporan.show');
     Route::get('/laporan/{laporan}/pdf', [LaporanController::class, 'downloadPdf'])->name('laporan.pdf');
+    Route::get('/laporan/{laporan}/view', [LaporanController::class, 'streamPdf'])->name('laporan.pdf.view');
     Route::delete('/laporan/{laporan}', [LaporanController::class, 'destroy'])->name('laporan.destroy');
 
     Route::get('/petugas', [PetugasController::class, 'index'])->name('petugas.index');
