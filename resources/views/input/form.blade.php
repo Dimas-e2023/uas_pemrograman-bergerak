@@ -55,8 +55,13 @@
     </div>
 
     <div>
-        <label class="block text-sm font-semibold mb-2">3. Temuan (maksimal 5)</label>
+        <label class="block text-sm font-semibold mb-2">3. Temuan (Minimal 1, bisa ditambah)</label>
         <div id="findingsWrap" class="space-y-4"></div>
+        <div class="mt-3">
+            <button type="button" id="btnAddFinding" class="px-4 py-2.5 bg-blue-50 border-2 border-dashed border-blue-300 text-blue-700 rounded-xl text-xs font-bold hover:bg-blue-100 hover:border-blue-500 transition cursor-pointer flex items-center gap-1.5 shadow-xs">
+                <span>➕</span> Tambah Baris Temuan
+            </button>
+        </div>
         <template id="findingTemplate">
             <div class="finding-row border-2 border-slate-300 rounded-xl p-4 space-y-3.5 bg-slate-50/70 shadow-sm transition hover:border-slate-400">
                 <div class="flex items-center justify-between pb-2 border-b border-slate-200">
@@ -245,19 +250,11 @@
 
 <script src="https://cdn.jsdelivr.net/npm/signature_pad@4.1.7/dist/signature_pad.umd.min.js"></script>
 <script>
-// --- render 5 baris temuan dari template ---
+// --- render baris temuan dari template (default 5, bisa ditambah) ---
 const wrap = document.getElementById('findingsWrap');
 const tpl = document.getElementById('findingTemplate').innerHTML;
-for (let i = 0; i < 5; i++) {
-    const html = tpl.replaceAll('__i__', i);
-    const div = document.createElement('div');
-    div.innerHTML = html;
-    div.querySelector('.idx').textContent = i + 1;
-    wrap.appendChild(div.firstElementChild);
-}
 
-// --- toggle pilihan WHO (multi select tag) per baris temuan ---
-document.querySelectorAll('.finding-row').forEach((row, i) => {
+function initRowWhoHandlers(row, i) {
     const hiddenWrap = row.querySelector('.who-hidden-inputs');
     const counterEl = row.querySelector('.who-counter');
     const whoOptionsWrap = row.querySelector('.who-options');
@@ -306,20 +303,36 @@ document.querySelectorAll('.finding-row').forEach((row, i) => {
             const v = val.trim();
             if (!selected.has(v)) {
                 selected.add(v);
-                
                 const btn = document.createElement('button');
                 btn.type = 'button';
                 btn.dataset.value = v;
                 btn.className = 'who-tag px-3.5 py-1.5 rounded-full border border-blue-600 bg-blue-600 text-white text-xs font-semibold focus:outline-none shadow-sm cursor-pointer inline-flex items-center gap-1';
                 btn.innerHTML = `${v} <span class="text-[10px] font-bold">✓</span>`;
-                
                 setupTagButton(btn, v);
-
                 whoOptionsWrap.insertBefore(btn, addManualBtn);
                 syncHidden();
             }
         }
     });
+}
+
+function addFindingRow(i) {
+    const html = tpl.replaceAll('__i__', i);
+    const div = document.createElement('div');
+    div.innerHTML = html;
+    const row = div.firstElementChild;
+    row.querySelector('.idx').textContent = i + 1;
+    wrap.appendChild(row);
+    initRowWhoHandlers(row, i);
+}
+
+for (let i = 0; i < 5; i++) {
+    addFindingRow(i);
+}
+
+document.getElementById('btnAddFinding').addEventListener('click', () => {
+    const nextIdx = wrap.children.length;
+    addFindingRow(nextIdx);
 });
 
 // --- tanda tangan: manual (canvas) vs upload foto ---
@@ -331,12 +344,25 @@ const manualPad = document.getElementById('manualPad');
 const uploadPad = document.getElementById('uploadPad');
 const ttdType = document.getElementById('ttd_type');
 
+let lastWidth = canvas.offsetWidth;
+let lastHeight = canvas.offsetHeight;
+
 function resizeCanvas() {
+    if (canvas.offsetWidth === lastWidth && canvas.offsetHeight === lastHeight) {
+        return;
+    }
+    lastWidth = canvas.offsetWidth;
+    lastHeight = canvas.offsetHeight;
+
+    const data = signaturePad.isEmpty() ? null : signaturePad.toDataURL();
     const ratio = Math.max(window.devicePixelRatio || 1, 1);
     canvas.width = canvas.offsetWidth * ratio;
     canvas.height = canvas.offsetHeight * ratio;
     canvas.getContext('2d').scale(ratio, ratio);
     signaturePad.clear();
+    if (data) {
+        signaturePad.fromDataURL(data);
+    }
 }
 window.addEventListener('resize', resizeCanvas);
 resizeCanvas();
@@ -394,7 +420,8 @@ function openPreview() {
     const tbody = document.getElementById('prevFindingsBody');
     tbody.innerHTML = '';
     const rows = Array.from(document.querySelectorAll('.finding-row'));
-    for (let i = 0; i < 5; i++) {
+    const totalRows = Math.max(5, rows.length);
+    for (let i = 0; i < totalRows; i++) {
         const row = rows[i];
         let what = '';
         let when = '';
@@ -421,10 +448,10 @@ function openPreview() {
         const lines = catatan.split('\n').map(l => l.trim()).filter(Boolean);
         catatanDiv.innerHTML = lines.map((l, i) => `<div>${i + 1}. ${l}</div>`).join('');
     } else {
-        catatanDiv.textContent = '-';
+        catatanDiv.textContent = '';
     }
 
-    const penandatangan = document.querySelector('input[name="nama_penandatangan"]').value.trim() || '-';
+    const penandatangan = document.querySelector('input[name="nama_penandatangan"]').value.trim() || '';
     document.getElementById('prevPenandatangan').textContent = penandatangan;
 
     const ttdBox = document.getElementById('prevTtdBox');

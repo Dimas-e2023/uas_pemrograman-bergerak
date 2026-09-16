@@ -125,7 +125,10 @@
             </tr>
         </thead>
         <tbody>
-            @for($i = 0; $i < 5; $i++)
+            @php
+                $totalRows = max(5, $inspection->findings->count());
+            @endphp
+            @for($i = 0; $i < $totalRows; $i++)
                 @php $f = $inspection->findings->get($i); @endphp
                 <tr>
                     <td class="no-col">{{ $i + 1 }}.</td>

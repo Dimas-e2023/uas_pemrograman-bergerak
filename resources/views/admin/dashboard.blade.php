@@ -1,19 +1,15 @@
 @extends('layouts.admin')
 @section('header', 'Beranda')
 @section('content')
-<div class="grid grid-cols-3 gap-4 mb-8">
-    <div class="bg-white rounded-2xl p-5 text-center shadow-sm border border-slate-200/80 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+    <a href="{{ route('admin.laporan.index') }}" class="bg-white rounded-2xl p-5 text-center shadow-sm border border-slate-200/80 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 block cursor-pointer">
         <div class="text-3xl font-extrabold text-blue-600 tracking-tight">{{ $totalLaporan }}</div>
         <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider mt-1">Laporan Masuk</div>
-    </div>
-    <div class="bg-white rounded-2xl p-5 text-center shadow-sm border border-slate-200/80 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200">
-        <div class="text-3xl font-extrabold text-amber-600 tracking-tight">{{ $totalDraft }}</div>
-        <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider mt-1">Draft</div>
-    </div>
-    <div class="bg-white rounded-2xl p-5 text-center shadow-sm border border-slate-200/80 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200">
+    </a>
+    <a href="{{ route('admin.gi.index') }}" class="bg-white rounded-2xl p-5 text-center shadow-sm border border-slate-200/80 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 block cursor-pointer">
         <div class="text-3xl font-extrabold text-slate-700 tracking-tight">{{ $totalGi }}</div>
         <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider mt-1">Jumlah GI</div>
-    </div>
+    </a>
 </div>
 
 <div class="space-y-6">
