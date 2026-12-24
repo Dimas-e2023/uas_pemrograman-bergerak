@@ -64,8 +64,6 @@ class DatabaseSeeder extends Seeder
             'GI 150KV KEREK',
             'GI 150KV MLIWANG',
             'GITET 500KV NGIMBANG',
-            'TRS 500kV UNGARAN-KRIAN',
-            'TRS 150kV TUBAN-KEREK',
             'GI 150KV JATIGEDONG',
             'GI 150KV BOJONEGORO',
             'GI 150KV TUBAN',
