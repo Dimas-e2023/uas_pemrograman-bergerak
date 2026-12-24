@@ -1,6 +1,6 @@
 # PLN Inspeksi K3
 
-Aplikasi **PLN Inspeksi K3** adalah sistem berbasis web modern yang dirancang untuk mendigitalkan dan menyederhanakan proses pelaporan Inspeksi Keselamatan dan Kesehatan Kerja (K3) di lingkungan Gardu Induk (GI) PT PLN (Persero).
+Aplikasi **PLN Inspeksi K3** adalah sistem berbasis web modern yang dirancang untuk mendigitalkan dan menyederhanakan proses pelaporan Inspeksi Keselamatan dan Kesehatan Kerja (K3) di lingkungan Gardu Induk (GI) PT PLN (Persero) Unit Pemelihara Transmisi Madiun.
 
 **Mahasiswa:**
 - **Nama:** Dimas Bayu Saputra
@@ -36,6 +36,11 @@ grok untuk akses publik:
 3. **Akses di HP:** Buka URL https://...ngrok-free.app dari browser HP Anda dan klik " Install\ untuk menambahkannya ke layar utama.
 
 ---
+4.login admin=Admin UIT JBM
+- __NIP (Username):__ `000000`
+
+- __Password:__ `password`
+
 
 ## ?? Lisensi
-Hak cipta © 2026 PT PLN (Persero) UIT JBM.
+Hak cipta Â© 2026 PT PLN (Persero) UIT JBM.
